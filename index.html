@@ -36,19 +36,28 @@ nav.up{transform:translateY(-100px)}nav:focus-within{transform:none}
 nav .logo{display:flex;height:38px;margin-right:auto}nav .logo svg{height:100%;width:auto}
 nav a{text-decoration:none;font-weight:500}nav .l:hover{color:#c22f08}
 nav .btn{min-height:44px;padding:0 20px;background:var(--blue);color:#fff}
-@media(max-width:760px){nav .l{display:none}nav{height:58px}}
+@media(max-width:900px){nav .l{display:none}}@media(max-width:760px){nav{height:58px}}
 
 /* first screen */
 #hero{position:relative;color:#fff;background:var(--blue)}
 #hero .pin{background:url(frames/wide/000.webp) 50%/cover}
 @media(max-aspect-ratio:20/21){#hero .pin{background-image:url(frames/tall/000.webp)}}
 #hero .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,22,96,.74),rgba(8,22,96,.32) 38%,transparent 62%);pointer-events:none}
-#hero .cap{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:clamp(112px,17vh,190px);max-width:720px}
+#hero .cap{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:clamp(112px,17vh,190px);max-width:min(920px,66vw)}@media(max-width:820px){#hero .cap{max-width:none}}
 #hero .cap p{font-size:clamp(17px,1.5vw,21px);max-width:27em;margin-top:18px}
 #hero .cap div{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-#hero ol{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:calc(26px + var(--bar));margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;font-weight:600;font-size:15px}
-#hero li{display:grid;gap:8px}#hero li i{height:4px;background:rgba(255,255,255,.38);overflow:hidden}#hero li i::after{content:"";display:block;height:100%;background:var(--hot);transform:scaleX(var(--k,0));transform-origin:0 0}
-@media(max-width:820px){#hero .pin::after{background:linear-gradient(180deg,rgba(8,22,96,.74),rgba(8,22,96,.3) 48%,transparent 62%,transparent 84%,rgba(8,22,96,.6))}}
+#hero ol{position:absolute;z-index:1;left:var(--pad);bottom:calc(26px + var(--bar));margin:0;padding:0;list-style:none;display:grid;gap:6px;font-weight:600;font-size:16px;line-height:1}
+#hero li{display:grid;grid-template-columns:4px auto;column-gap:14px;align-items:center;height:clamp(24px,4.6vh,40px)}#hero li i{height:100%;background:rgba(255,255,255,.42);overflow:hidden}#hero li i::after{content:"";display:block;height:100%;background:var(--hot);transform:scaleY(var(--k,0));transform-origin:0 0}
+#hero li span{opacity:calc(.78 + var(--k,0)*.22)}
+@media(max-height:640px){#hero .cap{top:92px}#hero ol{gap:4px;bottom:calc(16px + var(--bar));font-size:14px}#hero li{height:20px}#hero .cap div{margin-top:18px}#hero .cap p{margin-top:12px}}
+.cue{position:absolute;z-index:1;right:var(--pad);bottom:calc(20px + var(--bar));display:flex;align-items:center;gap:10px;min-height:48px;padding:0;border:0;background:none;color:#fff;font-weight:600;font-size:16px}
+.cue svg,#up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square}
+@media(prefers-reduced-motion:no-preference){.cue svg{animation:nudge 1.8s var(--ease) infinite}}@keyframes nudge{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+#up{position:fixed;z-index:19;right:var(--pad);bottom:calc(18px + env(safe-area-inset-bottom,0px));width:48px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:6px;background:#fff;color:var(--blue);box-shadow:0 4px 24px rgba(8,22,96,.22);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .4s var(--ease),visibility .3s,background .25s,color .25s}
+@media(min-width:1200px){#up{right:calc((var(--pad) - 48px)/2)}}
+#up.on{opacity:1;visibility:visible;transform:none}@media(hover:hover){#up:hover{background:var(--hot);color:#210600}}#up:active{background:var(--hot);color:#210600}
+.crisp{position:absolute;inset:0;opacity:0;transition:opacity .12s linear;pointer-events:none}.crisp.on{opacity:1}
+@media(max-width:820px){#hero .pin::after{background:linear-gradient(180deg,rgba(8,22,96,.74),rgba(8,22,96,.3) 48%,transparent 60%,rgba(8,22,96,.62) 84%,rgba(8,22,96,.72))}}
 
 /* loading screen */
 #load{position:fixed;inset:0;z-index:50;background:var(--blue);color:#fff;display:grid;place-content:center;justify-items:center;gap:26px;clip-path:polygon(0 0,100% 0,100% 100%,48% 100%,34% 100%,0 100%);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
@@ -65,14 +74,14 @@ nav .btn{min-height:44px;padding:0 20px;background:var(--blue);color:#fff}
 .on-white{background:#fff}.on-blue{background:var(--blue)}.on-sky{background:var(--sky)}
 #services{position:relative;background:var(--blue);color:#fff}
 .duo{height:calc(100% - var(--bar));position:relative}.duo .art{position:absolute;inset:0}
-.duo .side{position:absolute;inset:0 auto 0 var(--pad);width:min(36%,520px)}
+.duo .side{position:absolute;inset:0 auto 0 var(--pad);width:min(39%,570px)}
 .duo .side::before{content:"";position:absolute;inset:0 -34% 0 calc(-1*var(--pad));background:linear-gradient(90deg,var(--blue) 42%,transparent);opacity:.9}
-.step{position:absolute;left:0;right:0;top:50%}.step h3{font-size:clamp(32px,4vw,60px)}
-.step p,.still p{margin-top:16px;font-size:18px;max-width:28em;color:#d5defb}
-.ticks{position:absolute;left:0;bottom:30px;display:flex;width:100%;gap:6px}
-.ticks button{flex:1;height:44px;padding:0;border:0;background:none;display:grid;align-items:center}
-.ticks i{display:block;height:4px;background:rgba(255,255,255,.3)}.ticks .on i{background:var(--hot)}
-@media(max-width:820px){.duo .art{bottom:46%;top:64px}.duo .side{inset:auto var(--pad) 0;width:auto;height:44%}.duo .side::before{display:none}.step{top:0}.ticks{bottom:18px}}
+.step{position:absolute;left:44px;right:0;top:50%}.step h3{font-size:clamp(32px,4vw,60px)}
+.step p,.still p{margin-top:16px;font-size:18px;max-width:25em;color:#d5defb}
+.ticks{position:absolute;left:0;top:50%;height:min(58%,440px);transform:translateY(-50%);display:flex;flex-direction:column;gap:5px}
+.ticks button{flex:1;width:28px;padding:0;border:0;background:none;display:block}
+.ticks i{display:block;width:4px;height:100%;background:rgba(255,255,255,.3);transition:background .25s}.ticks .on i{background:var(--hot)}
+@media(max-width:820px){.duo .art{bottom:46%;top:64px}.duo .side{inset:auto var(--pad) 0;width:auto;height:44%}.duo .side::before{display:none}.step{top:0;left:32px}.ticks{top:4px;bottom:22px;height:auto;transform:none}}
 .still{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 24px;padding:110px var(--pad)}
 
 /* services */
@@ -90,14 +99,13 @@ nav .btn{min-height:44px;padding:0 20px;background:var(--blue);color:#fff}
 #projects .top{padding:clamp(92px,13vh,120px) var(--pad) 22px;color:var(--blue)}
 .view{overflow:hidden;position:relative;border-top:2px solid var(--blue)}
 .row{position:relative;overflow:hidden;border-bottom:2px solid var(--blue);padding:0 var(--pad);color:var(--blue)}
-.row::before{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleY(var(--w,0));transform-origin:50% 100%}
-.row.lit{color:#fff}
-.row .hd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--base)}
+.row{transition:background-color .14s linear,color .14s linear}.row.lit{background:var(--blue);color:#fff}
+.row .hd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--base);cursor:pointer}
 .row h3{font-size:clamp(22px,2.5vw,36px);transform-origin:0 50%;transform:scale(calc(1 + var(--w,0)*.42));white-space:nowrap}
 .row .hd span{font-weight:600;font-size:16px;text-align:right}
-.row .more{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw;height:var(--extra);padding-bottom:26px;opacity:var(--w,0)}
-.row .more p{font-size:18px;max-width:30em;color:#e6ecff}.row .more p b{display:block;margin-bottom:8px;color:#fff}
-.row .pic{overflow:hidden;border-radius:4px;clip-path:polygon(calc(100% - var(--w,0)*130%) 0,100% 0,100% 100%,calc(118% - var(--w,0)*118%) 100%)}.row .pic img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.2 - var(--w,0)*.2))}
+.row .more{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw;height:var(--extra);padding-bottom:26px;opacity:var(--o,var(--w,0))}
+.row .more p{font-size:18px;max-width:30em}.row .more p b{display:block;margin-bottom:8px}
+.row .pic{overflow:hidden;border-radius:4px}.row .pic img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.14 - var(--w,0)*.14))}
 @media(max-width:820px){.row .hd{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.row .hd span{text-align:left;font-size:14px}.row h3{font-size:21px;white-space:normal;transform:none}.row .more{grid-template:auto minmax(0,1fr)/minmax(0,1fr);gap:14px;padding-bottom:18px}.row .more p{font-size:16px}}
 .open .row{--w:1}.open .pin{position:static;height:auto}
 
@@ -135,7 +143,7 @@ nav .btn{min-height:44px;padding:0 20px;background:var(--blue);color:#fff}
 @media(max-width:560px){.off{grid-template-columns:minmax(0,1fr)}}
 .mark{display:flex;align-items:flex-end;gap:2.4vw;margin:clamp(50px,9vh,110px) 0 0}
 .mark svg{display:block;height:auto}.mark .em{width:24%}.mark .wd{width:73%}
-footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;padding:26px 0 40px;font-size:14px;color:#d5defb}footer span{max-width:56em}
+footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;padding:26px 0 40px;font-size:14px;color:#d5defb}footer span{max-width:56em}@media(max-width:820px){footer{padding-bottom:88px}}
 </style>
 </head>
 <body>
@@ -153,7 +161,8 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
 <div class="cap"><h2>We measure the ground first</h2><p>Our own geodesists and geologists survey the site before a line is drawn.</p></div>
 <div class="cap"><h2>Every discipline draws in one model</h2><p>Process, piping, structures, power and automation are checked against each other before anything is built.</p></div>
 <div class="cap"><h2>Then the plant goes up</h2><p>KGNT has designed and commissioned more than 1,800 facilities, and supervises the work on site.</p></div>
-<ol aria-hidden="true"><li><i></i>Ground</li><li><i></i>Survey</li><li><i></i>Drawings</li><li><i></i>Plant</li></ol></div></section>
+<ol aria-hidden="true"><li><i></i><span>Ground</span></li><li><i></i><span>Survey</span></li><li><i></i><span>Drawings</span></li><li><i></i><span>Plant</span></li></ol>
+<button class="cue" type="button">Scroll down<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v14M4 11l6 6 6-6"/></svg></button></div></section>
 <section id="text"><div class="pin"><p></p></div></section>
 <div class="on-white"><section id="services" data-cut></section></div>
 <div class="on-blue"><section id="offer" data-cut><h2 style="color:var(--blue)">From the first study to start-up</h2>
@@ -170,12 +179,13 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
 <div class="mark" aria-hidden="true"><svg class="em" viewBox="46 57 744 744" fill="#fff"><use href="#emb"/></svg><svg class="wd" viewBox="927 62 1571 463" fill="#fff"><use href="#wrd"/></svg></div>
 <footer><span>Engineering Company Kazgiproneftetrans LLP</span><span>Concept for review. Figures and project facts are taken from kgnt.kz. The plant and some project pictures are computer illustrations, not photographs of the sites.</span></footer></section></div>
 </main>
+<button id="up" type="button" aria-label="Back to top"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5v-14M4 9l6-6 6 6"/></svg></button>
 
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, sm = (a, b, t) => { t = cl((t - a) / (b - a)); return t * t * (3 - 2 * t); };
-const REV = 'b1a8c737d8dd9dbf4e307a10e32c0fa6d8b8fabd', CDN = REV && 'https://cdn.jsdelivr.net/gh/KGNTai/kgnt-website-concept@' + REV + '/';
+const REV = '', CDN = REV && 'https://cdn.jsdelivr.net/gh/KGNTai/kgnt-website-concept@' + REV + '/';
 if (CDN) addEventListener('error', e => { const m = e.target; if (m.tagName === 'IMG' && m.src.startsWith(CDN)) m.src = m.src.slice(CDN.length); }, true);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = () => innerWidth < 821;
 const pad3 = i => String(i).padStart(3, '0');
@@ -223,22 +233,36 @@ function fit(c) {
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; c.now = ''; } return [c.getContext('2d'), w, h];
 }
 // a picture sequence: a coarse set downloads first, then the gaps; the pictures next to the reader are unpacked before they are needed
+// (decode() and not createImageBitmap: with it Chrome 159 lost the whole tab after a long scroll back to the top)
 function reel(path, n, order) {
-  const im = Array(n), ok = Array(n).fill(false), bit = new Map(), queue = [...order], fails = Array(n).fill(0); let busy = 0, live = false, making = 0, at = -1, way = 1;
+  const im = Array(n), ok = Array(n).fill(false), bit = new Map(), wip = new Set(), queue = [...order], fails = Array(n).fill(0); let busy = 0, live = false, at = -1, way = 1;
   const next = () => { while (live && busy < 8 && queue.length) { const i = queue.shift(), m = im[i] = new Image(); busy++; let far = CDN, wait = CDN && setTimeout(() => { far = ''; m.src = url; }, 9000); const url = `${path}/${pad3(i)}.webp`, end = good => { clearTimeout(wait); ok[i] = good; busy--; if (good) ready.count++; next(); }; m.onload = () => end(true); m.onerror = () => { if (far) { far = ''; clearTimeout(wait); m.src = url; return; } end(false); if (++fails[i] < 5) setTimeout(() => { queue.push(i); next(); }, 1500 * fails[i]); }; m.src = far + url; } };
   const near = (i, lo = 0, hi = n - 1) => { for (let d = 0; d < n; d++) { if (i - d >= lo && ok[i - d]) return i - d; if (i + d <= hi && ok[i + d]) return i + d; } return -1; };
-  const make = i => { if (making > 2 || bit.has(i) || !ok[i]) return; making++; bit.set(i, null); createImageBitmap(im[i]).then(b => { if (bit.has(i)) bit.set(i, b); else b.close(); }, () => bit.delete(i)).finally(() => making--); };
+  const make = i => { if (wip.size > 2 || wip.has(i) || bit.has(i) || !ok[i]) return; wip.add(i); im[i].decode().then(() => { if (at >= 0 && Math.abs(i - at) <= 11) bit.set(i, im[i]); }, () => {}).finally(() => wip.delete(i)); };
   const ready = { count: 0, n, start() { if (!live) { live = true; next(); } },
     // tell the player where the reader is; it unpacks ahead in the direction of travel and lets go of the rest
-    aim(i) { if (i !== at) { if (at >= 0) way = i > at ? 1 : -1; at = i; for (const [k, b] of bit) if (Math.abs(k - i) > 14) { b?.close(); bit.delete(k); } }
+    aim(i) { if (i !== at) { if (at >= 0) way = i > at ? 1 : -1; at = i; for (const k of bit.keys()) if (Math.abs(k - i) > 11) bit.delete(k); }
       for (const k of [i, i + way, i + 2 * way, i + 3 * way]) { const q = queue.indexOf(k); if (q > 0) queue.unshift(queue.splice(q, 1)[0]); } for (const d of [0, 1, 2, 3, 4, 5, 6, 7, 8, -1, -2]) { const k = i + d * way; if (k >= 0 && k < n) make(k); } },
     get: i => bit.get(i),
+    // out of sight: the browser may take the memory back
+    drop() { at = -1; bit.clear(); },
     // the closest unpacked picture; null while none is ready
     pic(i, lo = 0, hi = n - 1) { for (let d = 0; d <= hi - lo; d++) for (const k of [i, i - d * way, i + d * way]) if (k >= lo && k <= hi && bit.get(k)) return [k, bit.get(k)]; const k = near(i, lo, hi); return k >= 0 ? [k, im[k]] : null; } };
   return ready;
 }
 const coarse = n => { const o = [0, n - 1], s = new Set(o); for (const g of [16, 8, 4, 2, 1]) for (let i = 0; i < n; i += g) if (!s.has(i)) { s.add(i); o.push(i); } return o; };
 function paint(x, W, H, im, fx = .5, fy = .5) { const s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s; x.drawImage(im, cl(W / 2 - w * fx, W - w, 0), cl(H / 2 - h * fy, H - h, 0), w, h); }
+
+// where the motion rests, the moving picture hands over to one drawn at the full resolution of the screen
+function crisp(c) {
+  const s = document.createElement('canvas'), im = {}; s.className = 'crisp'; s.setAttribute('aria-hidden', 'true'); c.after(s); let drawn = '';
+  const load = k => { if (im[k]) return im[k]; const m = im[k] = new Image(), url = `frames/sharp/${k}.webp`; let far = CDN; m.onload = () => m.decode().catch(() => {}).then(() => m.ok = true); m.onerror = () => { if (far) { far = ''; m.src = url; } else setTimeout(() => delete im[k], 4000); }; m.src = CDN + url; return m; };
+  const show = (k, fx) => { const m = k && load(k); if (!m || !m.ok) { s.classList.remove('on'); return; }
+    const d = Math.min(devicePixelRatio || 1, 3, 2600 / Math.max(c.clientWidth, c.clientHeight)), W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d), key = k + W + 'x' + H;
+    if (drawn !== key) { drawn = key; s.width = W; s.height = H; paint(s.getContext('2d'), W, H, m, fx); } s.classList.add('on'); };
+  return { load, show };
+}
+const rest = u => { const k = Math.round(u); return k >= 0 && Math.abs(u - k) < .02 ? k : -1; };
 
 // loading screen: opens when a third of the first screen is here, after about 5 seconds at the latest; shown on the first visit only
 function opening(set) {
@@ -274,17 +298,18 @@ function wipe(q) {
 
 const MOUNT = {
   hero() {
-    const el = sec('hero'), c = $('canvas', el), caps = $$('.cap', el), li = $$('li', el), at = [0, .13, .335, .53, 1];
-    if (still) { el.style.height = '100svh'; $('.pin', el).style.height = '100%'; $('ol', el).remove(); }
-    const sets = {}, set = () => { const k = matchMedia('(max-aspect-ratio:20/21)').matches ? 'tall' : 'wide', n = k === 'tall' ? 95 : 96; return sets[k] ||= reel('frames/' + k, n, still ? [n - 1] : coarse(n)); };
+    const el = sec('hero'), c = $('canvas', el), caps = $$('.cap', el), li = $$('li', el), at = [0, .14, .335, .535, 1], cue = $('.cue', el);
+    if (still) { el.style.height = '100svh'; $('.pin', el).style.height = '100%'; $('ol', el).remove(); cue.remove(); }
+    const sets = {}, set = () => { const k = matchMedia('(max-aspect-ratio:20/21)').matches ? 'tall' : 'wide', n = k === 'tall' ? 141 : 96; return sets[k] ||= Object.assign(reel('frames/' + k, n, still ? [n - 1] : coarse(n)), { k }); }, sharp = crisp(c);
     opening(set);
-    if (!still) run.hero = { g: steps(el, [0, 0, .09, .287, .474, 1]) };
+    if (!still) { const g = steps(el, [0, 0, .0955, .286, .491, 1]); run.hero = { g, drop: () => Object.values(sets).forEach(r => r.drop()) }; cue.onclick = () => goTo(g, Math.round((scrollY - g.top()) / g.len()) + 1); }
     return (p, t, u) => {
       if (still) p = 0;
       caps.forEach((e, i) => { const a = i ? sm(at[i] + .02, at[i] + .07, p) : 1, z = i < 3 ? sm(at[i + 1] - .04, at[i + 1] + .01, p) : 0, v = a * (1 - z); e.style.opacity = v; e.style.visibility = v < .01 ? 'hidden' : ''; e.style.transform = `translateY(${(1 - a) * 46 - z * 46}px)`; });
       li.forEach((e, i) => e.style.setProperty('--k', cl(u - i)));
-      const r = set(); r.start(); const [x, W, H] = fit(c), want = still ? r.n - 1 : Math.round(cl(p / .96) * (r.n - 1)); r.aim(want); const got = r.pic(want), key = got && r.n + '/' + got[0];
+      const r = set(); r.start(); const [x, W, H] = fit(c), q = p * 94, want = still ? r.n - 1 : r.k === 'wide' ? Math.round(p * 95) : Math.round(q <= 46 ? q * 2 : q + 46), at0 = still ? 4 : rest(u); r.aim(want); const got = r.pic(want), key = got && r.n + '/' + got[0];
       if (got && c.now !== key) { c.now = key; paint(x, W, H, got[1]); }
+      if (r.count > r.n * .34 || still) { sharp.show(at0 < 0 ? '' : r.k + '-' + at0); if (at0 >= 0 && at0 < 4) sharp.load(r.k + '-' + (at0 + 1)); }
     };
   },
   text() {
@@ -298,18 +323,19 @@ const MOUNT = {
     const el = sec('services'), n = WORK.length, F = 13;
     if (still) { el.innerHTML = `<div class="still">${WORK.map((w, i) => `<article><img src="${CDN}frames/work/${pad3(i * F + 6)}.webp" alt="" loading="lazy"><h3 style="margin-top:18px">${w[0]}</h3><p>${w[1]}</p></article>`).join('')}</div>`; return () => {}; }
     el.innerHTML = `<div class="pin"><div class="duo"><div class="art"><canvas role="img" aria-label="Model of the plant with the current discipline highlighted"></canvas></div><div class="side">${WORK.map(w => `<div class="step"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('')}<div class="ticks">${WORK.map(w => `<button aria-label="${w[0]}"><i></i></button>`).join('')}</div></div></div></div>`;
-    const st = $$('.step', el), tk = $$('.ticks button', el), c = $('canvas', el);
+    const st = $$('.step', el), tk = $$('.ticks button', el), c = $('canvas', el), sharp = crisp(c);
     const order = [6, 0, 12, 3, 9, 1, 2, 4, 5, 7, 8, 10, 11].flatMap(k => WORK.map((_, i) => i * F + k)), r = reel('frames/work', n * F, order);
-    const g = steps(el, [0, ...WORK.map((_, i) => i + .8)]); run.services = { g }; tk.forEach((b, i) => b.onclick = () => goTo(g, i));
+    const g = steps(el, [0, ...WORK.map((_, i) => i + .8)]); run.services = { g, drop: r.drop }; tk.forEach((b, i) => b.onclick = () => goTo(g, i));
     new IntersectionObserver(es => es.some(e => e.isIntersecting) && r.start(), { rootMargin: '300% 0px' }).observe(el);
     // nearest ready frame of the same discipline
     const pic = (i, q) => r.pic(i * F + Math.round(q), i * F, i * F + F - 1);
-    return p => {
+    return (p, t, u) => {
+      const k0 = rest(u), fx = phone() ? .62 : .42; sharp.show(k0 < 0 ? '' : 'work-' + k0, fx); if (k0 < n - 1) sharp.load('work-' + (k0 + 1));
       r.start(); const s = cl(p, 0, n - .001), i = Math.floor(s), f = s - i, j = i + 1, e = j < n ? sm(.84, 1, f) : 0, ph = phone();
       st.forEach((d, k) => { const q = s - k - .5, v = 1 - sm(.36, .5, Math.abs(k === 0 && q < 0 || k === n - 1 && q > 0 ? 0 : q)); d.style.opacity = v; d.style.visibility = v < .01 ? 'hidden' : ''; d.style.transform = `translateY(${ph ? -q * 40 : -50}${ph ? 'px' : '%'}) translateY(${ph ? 0 : -q * 120}px)`; });
-      tk.forEach((b, k) => b.classList.toggle('on', k === i));
+      tk.forEach((b, k) => b.classList.toggle('on', k <= i));
       const q = cl(f / .8) * (F - 1), q0 = Math.floor(q), qf = q - q0; r.aim(i * F + Math.round(q)); const [x, W, H] = fit(c), a0 = r.get(i * F + q0), a1 = qf > .02 && r.get(i * F + q0 + 1), a = a0 && a1 ? [i * F + q0, a0] : pic(i, q), b = e > 0 && pic(j, 0), key = (a ? a[0] : 'none') + (a0 && a1 ? '+' + qf.toFixed(2) : '') + (b ? '>' + b[0] + e.toFixed(3) : ''); if (c.now === key) return; c.now = key; if (!a) { x.clearRect(0, 0, W, H); return; }
-      const fx = ph ? .62 : .42; paint(x, W, H, a[1], fx); if (a0 && a1) { x.globalAlpha = qf; paint(x, W, H, a1, fx); x.globalAlpha = 1; } if (b) { x.globalAlpha = e; paint(x, W, H, b[1], fx); x.globalAlpha = 1; }
+      paint(x, W, H, a[1], fx); if (a0 && a1) { x.globalAlpha = qf; paint(x, W, H, a1, fx); x.globalAlpha = 1; } if (b) { x.globalAlpha = e; paint(x, W, H, b[1], fx); x.globalAlpha = 1; }
     };
   },
   offer: () => wipe('#offer .ph'),
@@ -320,10 +346,13 @@ const MOUNT = {
     const view = $('.view', el), rows = $('.rows', el), rw = $$('.row', el); let size = '', base = 0, extra = 0;
     const measure = () => { const H = view.clientHeight, k = innerWidth + 'x' + H; if (k === size) return; size = k; base = phone() ? 70 : cl(innerHeight * .105, 70, 104); extra = still ? 340 : cl(H * .56, 220, 460); el.style.setProperty('--base', base + 'px'); el.style.setProperty('--extra', extra + 'px'); };
     if (still) { el.classList.add('open'); measure(); rw.forEach(r => r.classList.add('lit')); return () => {}; }
-    const g = steps(el, [0, ...JOBS.map((_, i) => i)]); run.projects = { g }; rw.forEach((r, i) => $('.hd', r).onclick = () => goTo(g, i));
-    return p => {
-      measure(); const at = p; let y = 0, mid = 0;
-      rw.forEach((r, k) => { const w = Math.max(0, 1 - Math.abs(at - k)), h = base + extra * w; r.style.height = h + 'px'; r.style.setProperty('--w', w.toFixed(4)); r.classList.toggle('lit', w > .5); mid += w * (y + h / 2); y += h; });
+    const g = steps(el, [0, ...JOBS.map((_, i) => i)]); run.projects = { g }; const ws = JOBS.map((_, i) => +!i); let cur = 0, from = 0, pick = -1, was = 0;
+    // a tapped row turns blue at once and opens straight from the open one, without unfolding the rows between them
+    rw.forEach((r, i) => $('.hd', r).onclick = () => { if (i === cur) return; from = cur; pick = i; goTo(g, i); }); addEventListener('touchstart', () => pick = -1, { passive: true }); addEventListener('wheel', () => pick = -1, { passive: true });
+    return (p, t, u, aim) => {
+      measure(); const near = Math.round(p), dt = cl(t - was, 0, .1); was = t; if (Math.abs(p - near) < .02) { cur = near; if (near === pick) pick = -1; }
+      const lit = pick >= 0 ? pick : cl(aim > cur + .04 ? Math.ceil(aim - .04) : aim < cur - .04 ? Math.floor(aim + .04) : cur, 0, n - 1), q = pick >= 0 ? cl((p - from) / (pick - from)) : 0; let y = 0, mid = 0;
+      rw.forEach((r, k) => { const to = pick >= 0 ? k === pick ? q : k === from ? 1 - q : 0 : Math.max(0, 1 - Math.abs(p - k)), w = ws[k] += cl(to - ws[k], -dt * 7, dt * 7), h = base + extra * w, on = k === lit; r.style.height = h + 'px'; r.style.setProperty('--w', w.toFixed(4)); r.style.setProperty('--o', cl(on ? w * 2.4 : w * 1.3 - .3).toFixed(3)); r.classList.toggle('lit', on); mid += w * (y + h / 2); y += h; });
       const H = view.clientHeight; rows.style.transform = `translateY(${-cl(mid - H / 2, 0, Math.max(0, y - H))}px)`;
     };
   },
@@ -371,20 +400,24 @@ const cuts = still ? [] : $$('[data-cut]');
 function edge() {
   for (const e of cuts) { const k = cl((innerHeight - e.getBoundingClientRect().top) / (innerHeight * .92)), g = 1 - sm(.05, 1, k); e.style.clipPath = k >= 1 || k <= 0 ? '' : `polygon(0 ${g * 46}vh,34% ${g * 46}vh,48% ${g * 6}vh,100% ${g * 6}vh,100% 100%,0 100%)`; }
 }
-// the picture follows the page like a damped spring with a speed limit, so a hard swipe still plays the whole step and a slow drag plays it slowly
+// the picture plays each step at an even speed and arrives without slowing down, however hard the swipe; a slow drag plays it slowly
+let bound = () => false; // true once the page is on its way to a stop by itself: finger up, or a wheel step running
 function follow(r, dt) {
-  const { g } = r, b = g.el.getBoundingClientRect(), len = g.len(), aim = b.top > innerHeight * .3 ? 0 : 1 + (len ? cl(-b.top / len, 0, g.m) : 0);
-  if (r.p === null) { r.p = b.top > 0 ? 0 : aim; r.vel = 0; }
-  const d = aim - r.p, cap = (r.pace || 1.15) * Math.max(1, Math.abs(d) * .9), w = 7.5;
-  for (let k = 0; k < 4; k++) { const h = dt / 4; r.vel = cl(r.vel + ((aim - r.p) * w * w - 2 * w * r.vel) * h, -cap, cap); r.p += r.vel * h; }
-  if (Math.abs(aim - r.p) < .0008 && Math.abs(r.vel) < .01) { r.p = aim; r.vel = 0; }
+  const { g } = r, b = g.el.getBoundingClientRect(), len = g.len(), pos = len ? cl(-b.top / len, 0, g.m) : 0, d0 = pos - (r.pos ?? pos); r.pos = pos;
+  // on its way the page slows down softly; the picture does not copy that, it heads straight for the stop
+  if (!bound()) r.way = 0; else if (Math.abs(d0) > .0004) r.way = Math.sign(d0);
+  const aim = b.top > innerHeight * .3 ? 0 : 1 + (r.way > 0 ? Math.ceil(pos - .012) : r.way < 0 ? Math.floor(pos + .012) : pos);
+  if (r.p === null) { r.p = b.top > 0 ? 0 : aim; r.vel = 0; } r.aim = aim;
+  const cap = (r.pace || 1.15) * Math.max(1, Math.abs(aim - r.p) * .9), h = dt / 4;
+  for (let k = 0; k < 4; k++) { const want = cl((aim - r.p) * 22, -cap, cap), up = Math.abs(want) > Math.abs(r.vel) || want * r.vel < 0; r.vel = up ? r.vel + cl(want - r.vel, -cap * 7 * h, cap * 7 * h) : want; r.p += r.vel * h; }
+  if (Math.abs(aim - r.p) < .002 && Math.abs(r.vel) < .06) { r.p = aim; r.vel = 0; }
   const k = Math.min(g.v.length - 2, Math.max(0, Math.floor(r.p))); return mix(g.v[k], g.v[k + 1], cl(r.p - k));
 }
 
 // touch: the browser's own snapping handles swipes; a slow drag that lets go early is helped on to the next step instead of springing back
 if (!still && matchMedia('(pointer:coarse)').matches) {
-  let y0 = 0, trail = [];
-  addEventListener('touchstart', e => { if (e.touches.length === 1) { y0 = scrollY; trail = [[performance.now(), e.touches[0].clientY]]; } }, { passive: true });
+  let y0 = 0, trail = [], down = false; bound = () => !down; for (const e of ['touchend', 'touchcancel']) addEventListener(e, v => down = v.touches.length > 0, { passive: true });
+  addEventListener('touchstart', e => { down = true; if (e.touches.length === 1) { y0 = scrollY; trail = [[performance.now(), e.touches[0].clientY]]; } }, { passive: true });
   addEventListener('touchmove', e => { trail.push([performance.now(), e.touches[0].clientY]); if (trail.length > 6) trail.shift(); }, { passive: true });
   addEventListener('touchend', () => {
     if (trail.length < 2) return; const [a, b] = [trail[0], trail.at(-1)], speed = Math.abs(b[1] - a[1]) / Math.max(1, b[0] - a[0]), dy = scrollY - y0;
@@ -394,7 +427,7 @@ if (!still && matchMedia('(pointer:coarse)').matches) {
 
 // wheel and keys on a computer: one gesture is one step inside the pinned sections, ordinary smooth scrolling elsewhere
 if (!still && !matchMedia('(pointer:coarse)').matches) {
-  const gs = ['hero', 'text', 'services', 'projects'].map(id => run[id].g); let to = null, from = 0, start = 0, dur = 0, free = false, last = 0, held = false, size = 0;
+  const gs = ['hero', 'text', 'services', 'projects'].map(id => run[id].g); let to = null, from = 0, start = 0, dur = 0, free = false, last = 0, held = false, size = 0; bound = () => to !== null && !free;
   const marks = () => gs.map(g => { const a = g.top(), l = g.len(), o = Array.from({ length: g.m + 1 }, (_, k) => Math.round(a + k * l)); o.push(Math.round(a + g.el.offsetHeight)); return o; });
   // the next stop in this direction when the page stands inside a pinned section, otherwise null
   const next = (y, d) => { for (const o of marks()) { if (d > 0 && y >= o[0] - 2 && y < o.at(-1) - 2) return o.find(v => v > y + 2); if (d < 0 && y > o[0] + 2 && y <= o.at(-1) + 2) return o.findLast(v => v < y - 2); } return null; };
@@ -426,15 +459,18 @@ if (!still && !matchMedia('(pointer:coarse)').matches) {
   addEventListener('scrollend', () => { if (to !== null) return; const y = scrollY; for (const o of marks()) if (y > o[0] + 3 && y < o.at(-1) - 3) { const n = o.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a); if (Math.abs(n - y) > 3) step(n, 500); } });
 }
 
+const up = $('#up'); let climb = 0; addEventListener('touchstart', () => clearTimeout(climb), { passive: true }); addEventListener('wheel', () => clearTimeout(climb), { passive: true });
+up.onclick = () => { scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' }); up.blur(); clearTimeout(climb); climb = setTimeout(() => scrollY > 4 && scrollTo({ top: 0, behavior: 'instant' }), 2600); }; // a browser that halts a long smooth scroll half way still gets there
 let was = 0, lastY = scrollY, rise = 0; const t0 = performance.now(), em = $('.mark .em');
 function frame(now) {
   const t = Math.max(0, now - t0) / 1000, dt = Math.min(.05, Math.max(0, t - was)); was = t;
   for (const id in run) {
-    const r = run[id], b = r.el.getBoundingClientRect(); if (b.top > innerHeight * 1.1 || b.bottom < -innerHeight * .1) { r.p = null; continue; }
-    if (r.g) { r.f(follow(r, dt), t, r.p - 1); continue; }
+    const r = run[id], b = r.el.getBoundingClientRect(); if (b.top > innerHeight * 1.1 || b.bottom < -innerHeight * .1) { if (r.p !== null) { r.p = null; r.drop?.(); } continue; }
+    if (r.g) { const v = follow(r, dt); r.f(v, t, r.p - 1, r.aim - 1); continue; }
     const g = prog(r.el); r.p = r.p === null || still ? g : Math.abs(g - r.p) < .0001 ? g : r.p + (g - r.p) * .14; r.f(r.p, t);
   }
   edge(); if (!still) em.style.transform = `rotate(${scrollY * .06}deg)`;
+  up.classList.toggle('on', run.hero.el.getBoundingClientRect().bottom < innerHeight * .6);
   const dy = scrollY - lastY; lastY = scrollY; rise = dy > 0 ? 0 : rise - dy; if (scrollY < 300 || rise > 70) $('#nav').classList.remove('up'); else if (dy > 3) $('#nav').classList.add('up');
   requestAnimationFrame(frame);
 }
