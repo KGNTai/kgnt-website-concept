@@ -161,6 +161,8 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, sm = (a, b, t) => { t = cl((t - a) / (b - a)); return t * t * (3 - 2 * t); };
+const REV = '', CDN = REV && 'https://cdn.jsdelivr.net/gh/KGNTai/kgnt-website-concept@' + REV + '/';
+if (CDN) addEventListener('error', e => { const m = e.target; if (m.tagName === 'IMG' && m.src.startsWith(CDN)) m.src = m.src.slice(CDN.length); }, true);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = () => innerWidth < 821;
 const pad3 = i => String(i).padStart(3, '0');
 
@@ -209,7 +211,7 @@ function fit(c) {
 // a picture sequence: a coarse set downloads first, then the gaps; the pictures next to the reader are unpacked before they are needed
 function reel(path, n, order) {
   const im = Array(n), ok = Array(n).fill(false), bit = new Map(), queue = [...order], fails = Array(n).fill(0); let busy = 0, live = false, making = 0, at = -1, way = 1;
-  const next = () => { while (live && busy < 8 && queue.length) { const i = queue.shift(), m = im[i] = new Image(); busy++; const end = good => { ok[i] = good; busy--; if (good) ready.count++; next(); }; m.onload = () => end(true); m.onerror = () => { end(false); if (++fails[i] < 5) setTimeout(() => { queue.push(i); next(); }, 1500 * fails[i]); }; m.src = `${path}/${pad3(i)}.webp`; } };
+  const next = () => { while (live && busy < 8 && queue.length) { const i = queue.shift(), m = im[i] = new Image(); busy++; let far = CDN, wait = CDN && setTimeout(() => { far = ''; m.src = url; }, 9000); const url = `${path}/${pad3(i)}.webp`, end = good => { clearTimeout(wait); ok[i] = good; busy--; if (good) ready.count++; next(); }; m.onload = () => end(true); m.onerror = () => { if (far) { far = ''; clearTimeout(wait); m.src = url; return; } end(false); if (++fails[i] < 5) setTimeout(() => { queue.push(i); next(); }, 1500 * fails[i]); }; m.src = far + url; } };
   const near = (i, lo = 0, hi = n - 1) => { for (let d = 0; d < n; d++) { if (i - d >= lo && ok[i - d]) return i - d; if (i + d <= hi && ok[i + d]) return i + d; } return -1; };
   const make = i => { if (making > 2 || bit.has(i) || !ok[i]) return; making++; bit.set(i, null); createImageBitmap(im[i]).then(b => { if (bit.has(i)) bit.set(i, b); else b.close(); }, () => bit.delete(i)).finally(() => making--); };
   const ready = { count: 0, n, start() { if (!live) { live = true; next(); } },
@@ -223,7 +225,7 @@ function reel(path, n, order) {
 const coarse = n => { const o = [0, n - 1], s = new Set(o); for (const g of [16, 8, 4, 2, 1]) for (let i = 0; i < n; i += g) if (!s.has(i)) { s.add(i); o.push(i); } return o; };
 function paint(x, W, H, im, fx = .5, fy = .5) { const s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s; x.drawImage(im, cl(W / 2 - w * fx, W - w, 0), cl(H / 2 - h * fy, H - h, 0), w, h); }
 
-// loading screen: opens when a third of the first screen is here, after 4 seconds at the latest; shown on the first visit only
+// loading screen: opens when a third of the first screen is here, after about 5 seconds at the latest; shown on the first visit only
 function opening(set) {
   let seen = false; try { seen = localStorage.getItem('kgnt-seen') === '1'; localStorage.setItem('kgnt-seen', '1'); } catch {}
   const r = set(); r.start(); if (still || seen || scrollY > 10 || location.hash) return;
@@ -231,7 +233,7 @@ function opening(set) {
   el.innerHTML = '<svg viewBox="46 57 744 744" fill="#fff"><use href="#emb"/></svg><b>1974</b><i></i>'; document.body.append(el); root.style.overflow = 'hidden';
   const year = new Date().getFullYear(), num = $('b', el), svg = $('svg', el); let k = 0, was = from;
   const tick = now => {
-    const t = now - from, goal = t > 3400 ? 1 : Math.min(r.count / (r.n * .34), t / 1100, 1); k += (goal - k) * (1 - Math.exp((was - now) / 130)); was = now; if (goal === 1 && k > .985) k = 1;
+    const t = now - from, goal = t > 5000 ? 1 : Math.min(r.count / (r.n * .34), t / 1100, 1); k += (goal - k) * (1 - Math.exp((was - now) / 130)); was = now; if (goal === 1 && k > .985) k = 1;
     num.textContent = Math.round(mix(1974, year, k)); el.style.setProperty('--k', k); svg.style.transform = `rotate(${k * 180}deg)`;
     if (k < 1) return requestAnimationFrame(tick);
     root.style.overflow = ''; el.classList.add('go'); setTimeout(() => el.remove(), 1000);
@@ -265,7 +267,7 @@ const MOUNT = {
   },
   services() {
     const el = sec('services'), n = WORK.length, F = 7;
-    if (still) { el.innerHTML = `<div class="still">${WORK.map((w, i) => `<article><img src="frames/work/${pad3(i * F + 3)}.webp" alt="" loading="lazy"><h3 style="margin-top:18px">${w[0]}</h3><p>${w[1]}</p></article>`).join('')}</div>`; return () => {}; }
+    if (still) { el.innerHTML = `<div class="still">${WORK.map((w, i) => `<article><img src="${CDN}frames/work/${pad3(i * F + 3)}.webp" alt="" loading="lazy"><h3 style="margin-top:18px">${w[0]}</h3><p>${w[1]}</p></article>`).join('')}</div>`; return () => {}; }
     el.style.height = n * 80 + 60 + 'vh';
     el.innerHTML = `<div class="pin"><div class="duo"><div class="art"><canvas role="img" aria-label="Model of the plant with the current discipline highlighted"></canvas></div><div class="side">${WORK.map(w => `<div class="step"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('')}<div class="ticks">${WORK.map(w => `<button aria-label="${w[0]}"><i></i></button>`).join('')}</div></div></div></div>`;
     const st = $$('.step', el), tk = $$('.ticks button', el), c = $('canvas', el);
@@ -308,7 +310,7 @@ const MOUNT = {
     return () => gr.forEach(([b, ds]) => { const k = still ? 1 : cl((innerHeight * 1.02 - b.getBoundingClientRect().top) / (innerHeight * .42)); ds.forEach((d, i) => { const e = 1 - Math.pow(1 - cl(k * 1.35 - i * .35 / ds.length), 3); d.firstChild.style.transform = `translateY(${-(10 + +d.dataset.n) * e}em)`; }); });
   },
   partners() {
-    const el = sec('partners'), img = (m, hide) => `<img src="partners/${m[0]}" alt="${hide ? '' : m[1]}" style="--f:${Math.min(2.25, Math.sqrt(m[2]) * (m[2] < 1.4 ? 1.14 : 1)).toFixed(3)}" width="${Math.round(m[2] * 200)}" height="200" draggable="false">`;
+    const el = sec('partners'), img = (m, hide) => `<img src="${CDN}partners/${m[0]}" alt="${hide ? '' : m[1]}" style="--f:${Math.min(2.25, Math.sqrt(m[2]) * (m[2] < 1.4 ? 1.14 : 1)).toFixed(3)}" width="${Math.round(m[2] * 200)}" height="200" draggable="false">`;
     const copies = still ? [0] : [0, 1, 2, 3];
     el.innerHTML = `<div class="top"><h2>The companies we work with</h2></div><div class="belts${still ? ' open' : ''}">${[MARKS.slice(0, 7), MARKS.slice(7)].map(h => `<div class="belt">${copies.map(c => h.map(m => `<div class="chip"${c ? ' aria-hidden="true"' : ''}>${img(m, c)}</div>`).join('')).join('')}</div>`).join('')}</div>`;
     if (still) return () => {};
@@ -323,7 +325,7 @@ const MOUNT = {
 for (const id in MOUNT) run[id] = { f: MOUNT[id](), p: null, el: sec(id) };
 
 // photographs load a few screens ahead of the reader
-const look = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('img[data-src]', e.target).forEach(m => { m.src = m.dataset.src; m.removeAttribute('data-src'); }); look.unobserve(e.target); } }), { rootMargin: '250% 0px' });
+const look = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('img[data-src]', e.target).forEach(m => { m.src = CDN + m.dataset.src; m.removeAttribute('data-src'); }); look.unobserve(e.target); } }), { rootMargin: '250% 0px' });
 look.observe(sec('offer')); look.observe(sec('projects'));
 
 // sections enter with an angled cut
