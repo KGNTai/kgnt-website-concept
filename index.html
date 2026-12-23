@@ -185,7 +185,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, sm = (a, b, t) => { t = cl((t - a) / (b - a)); return t * t * (3 - 2 * t); };
-const REV = '', CDN = REV && 'https://cdn.jsdelivr.net/gh/KGNTai/kgnt-website-concept@' + REV + '/';
+const REV = '5ba21a29d1cdab3092ae962a3c21ec71ff7f17fc', CDN = REV && 'https://cdn.jsdelivr.net/gh/KGNTai/kgnt-website-concept@' + REV + '/';
 if (CDN) addEventListener('error', e => { const m = e.target; if (m.tagName === 'IMG' && m.src.startsWith(CDN)) m.src = m.src.slice(CDN.length); }, true);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = () => innerWidth < 821;
 const pad3 = i => String(i).padStart(3, '0');
