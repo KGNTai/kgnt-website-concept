@@ -20,7 +20,12 @@ h1{font-size:clamp(38px,6vw,86px)}h2{font-size:clamp(34px,4.8vw,68px)}h3{font-si
 p{text-wrap:pretty}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 canvas{display:block;width:100%;height:100%}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+:root{--bar:0px;--st:90vh}@supports(height:100lvh){:root{--bar:calc(100lvh - 100svh)}}
+/* touch: the browser stops at every step of a pinned section, however hard the swipe */
+.snap{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+#offer,#numbers,#careers{position:relative}.last{position:absolute;left:0;bottom:0;width:1px;height:1px;pointer-events:none}
+@media(pointer:coarse){:root{--st:100vh}@supports(height:100svh){:root{--st:100svh}}html.steps{scroll-snap-type:y mandatory}.steps .snap,.steps #numbers{scroll-snap-align:start;scroll-snap-stop:always}.steps .last{scroll-snap-align:end;scroll-snap-stop:always}.steps .phase+.phase{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:96px}.steps #offer,.steps #partners,.steps #careers,.steps #contact{scroll-snap-align:start}}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:4px;background:#fff;color:var(--blue);font-weight:600;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:color .35s}
 .btn::before{content:"";position:absolute;inset:0;background:var(--hot);z-index:-1;clip-path:polygon(0 0,0 0,-20% 100%,0 100%);transition:clip-path .5s var(--ease)}
 .btn:hover{color:#210600}.btn:hover::before{clip-path:polygon(0 0,120% 0,100% 100%,0 100%)}
@@ -41,7 +46,7 @@ nav .btn{min-height:44px;padding:0 20px;background:var(--blue);color:#fff}
 #hero .cap{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:clamp(112px,17vh,190px);max-width:720px}
 #hero .cap p{font-size:clamp(17px,1.5vw,21px);max-width:27em;margin-top:18px}
 #hero .cap div{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-#hero ol{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:26px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;font-weight:600;font-size:15px}
+#hero ol{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:calc(26px + var(--bar));margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;font-weight:600;font-size:15px}
 #hero li{display:grid;gap:8px}#hero li i{height:4px;background:rgba(255,255,255,.38);overflow:hidden}#hero li i::after{content:"";display:block;height:100%;background:var(--hot);transform:scaleX(var(--k,0));transform-origin:0 0}
 @media(max-width:820px){#hero .pin::after{background:linear-gradient(180deg,rgba(8,22,96,.74),rgba(8,22,96,.3) 48%,transparent 62%,transparent 84%,rgba(8,22,96,.6))}}
 
@@ -52,14 +57,14 @@ nav .btn{min-height:44px;padding:0 20px;background:var(--blue);color:#fff}
 #load i{width:min(60vw,300px);height:4px;background:linear-gradient(var(--hot),var(--hot)) 0/calc(var(--k,0)*100%) 100% no-repeat rgba(255,255,255,.25)}
 
 /* statement */
-#text .pin{display:grid;align-items:center;padding:0 var(--pad)}
+#text{position:relative}#text .pin{display:grid;align-items:center;padding:0 var(--pad)}
 #text p{font:500 clamp(28px,4.5vw,66px)/1.14 var(--head);letter-spacing:-.018em;max-width:21em;color:var(--blue)}
 #text .w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding-bottom:.08em}#text .w i{display:inline-block;font-style:normal}
 
 /* disciplines */
 .on-white{background:#fff}.on-blue{background:var(--blue)}.on-sky{background:var(--sky)}
 #services{position:relative;background:var(--blue);color:#fff}
-.duo{height:100%;position:relative}.duo .art{position:absolute;inset:0}
+.duo{height:calc(100% - var(--bar));position:relative}.duo .art{position:absolute;inset:0}
 .duo .side{position:absolute;inset:0 auto 0 var(--pad);width:min(36%,520px)}
 .duo .side::before{content:"";position:absolute;inset:0 -34% 0 calc(-1*var(--pad));background:linear-gradient(90deg,var(--blue) 42%,transparent);opacity:.9}
 .step{position:absolute;left:0;right:0;top:50%}.step h3{font-size:clamp(32px,4vw,60px)}
@@ -80,8 +85,8 @@ nav .btn{min-height:44px;padding:0 20px;background:var(--blue);color:#fff}
 @media(max-width:820px){.phase{display:block}.phase>div:last-child,.phase:nth-of-type(even)>div:last-child{padding:26px 0 0}}
 
 /* projects */
-#projects{background:var(--sky)}
-#projects .pin{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#projects{position:relative;background:var(--sky)}
+#projects .pin{padding-bottom:var(--bar);display:grid;grid-template-rows:auto minmax(0,1fr)}
 #projects .top{padding:clamp(92px,13vh,120px) var(--pad) 22px;color:var(--blue)}
 .view{overflow:hidden;position:relative;border-top:2px solid var(--blue)}
 .row{position:relative;overflow:hidden;border-bottom:2px solid var(--blue);padding:0 var(--pad);color:var(--blue)}
@@ -99,12 +104,12 @@ nav .btn{min-height:44px;padding:0 20px;background:var(--blue);color:#fff}
 /* numbers */
 #numbers{background:#fff;color:var(--blue);padding:clamp(110px,18vh,200px) var(--pad) clamp(90px,14vh,170px)}
 .odo b{font:500 clamp(64px,10.6vw,170px)/.92 var(--head);letter-spacing:-.045em;display:flex}
-.odo .huge b{font-size:16.2vw}
-.odo .d{height:1em;overflow:hidden;line-height:1;letter-spacing:0;margin-right:-.045em}.odo .d i{display:block;font-style:normal;will-change:transform}.odo .d i span{display:block;height:1em}
+.odo .huge b{font-size:15vw}
+.odo .d{height:1em;overflow:hidden;line-height:1;letter-spacing:0;margin-right:-.045em}.odo .d[data-n="1"]{margin-right:-.17em}.odo .d i{display:block;font-style:normal;transition:transform 2.4s cubic-bezier(.2,.65,.15,1)}.odo .d i span{display:block;height:1em}
 .odo p{margin-top:14px;font-size:18px;color:var(--ink);max-width:26em}.odo .huge p{font-size:clamp(20px,2.1vw,30px);line-height:1.35;max-width:24em}
-.odo .huge{margin-top:clamp(36px,6vh,70px)}
-.odo .rest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 4vw;margin-top:clamp(50px,9vh,110px);padding-top:30px;border-top:2px solid var(--blue)}
-@media(max-width:760px){.odo .rest{grid-template-columns:minmax(0,1fr)}.odo .rest b{font-size:84px}}
+.odo .huge{margin-top:clamp(36px,6vh,70px);display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px 4vw}
+.odo .rest b{font-size:clamp(60px,6.6vw,108px)}.odo .rest{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px 4vw;margin-top:clamp(50px,9vh,110px);padding-top:30px;border-top:2px solid var(--blue)}
+@media(max-width:760px){.odo .huge,.odo .rest{grid-template-columns:minmax(0,1fr)}#numbers{padding-top:88px;padding-bottom:40px;min-height:100svh}.odo .huge,.odo .rest{gap:20px}.odo .huge{margin-top:22px}.odo .rest{margin-top:24px;padding-top:22px}.odo .huge b{font-size:27vw}.odo .rest b{font-size:16.5vw}.odo p,.odo .huge p{margin-top:8px;font-size:17px;line-height:1.4}.odo .huge div:nth-child(2),.odo .rest div:nth-child(2){display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.odo div:nth-child(2) p{margin:0}}
 
 /* partners */
 #partners{background:var(--sky);--u:clamp(52px,5.6vw,84px);overflow:hidden}
@@ -114,6 +119,13 @@ nav .btn{min-height:44px;padding:0 20px;background:var(--blue);color:#fff}
 .belt{display:flex;gap:16px;width:max-content;will-change:transform}
 .chip{flex:none;display:grid;place-items:center;width:calc(var(--u)*3.2);height:calc(var(--u)*1.95);background:#fff;border-radius:6px}
 .open.belts .belt{flex-wrap:wrap;width:auto;padding:0 var(--pad)}
+
+/* careers */
+#careers{background:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,90px);align-items:center;padding:clamp(110px,16vh,180px) var(--pad) clamp(90px,14vh,160px)}
+#careers .ph{overflow:hidden;border-radius:6px;aspect-ratio:1/.93}#careers .ph img{width:100%;height:100%;object-fit:cover}
+#careers h2 span{color:var(--blue);white-space:nowrap}#careers p{max-width:30em;font-size:18px;margin-top:18px}#careers .lead{margin:0 0 14px;font-weight:600;color:var(--blue)}
+#careers .btn{margin-top:32px;background:var(--blue);color:#fff}#careers .btn:hover{color:#210600}
+@media(max-width:820px){#careers{grid-template-columns:minmax(0,1fr)}}
 
 /* contact */
 #contact{background:var(--blue);color:#fff;position:relative;overflow:hidden;padding:clamp(110px,18vh,220px) var(--pad) 0}
@@ -133,7 +145,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
 </defs></svg>
 
 <nav id="nav"><a class="logo" href="#hero" aria-label="KGNT, to the top"><svg viewBox="40 50 2465 756" fill="#0c2188"><use href="#emb"/><use href="#wrd" transform="translate(0 136)"/></svg></a>
-<a class="l" href="#services">What we do</a><a class="l" href="#projects">Projects</a><a class="l" href="#numbers">In numbers</a><a class="l" href="#partners">Partners</a><a class="btn" href="#contact">Contact</a></nav>
+<a class="l" href="#services">What we do</a><a class="l" href="#projects">Projects</a><a class="l" href="#numbers">In numbers</a><a class="l" href="#partners">Partners</a><a class="l" href="#careers">Careers</a><a class="btn" href="#contact">Contact</a></nav>
 
 <main>
 <section id="hero"><div class="pin"><canvas role="img" aria-label="Steppe beside the sea is surveyed, drawn and then built into an industrial plant as you scroll"></canvas>
@@ -151,7 +163,9 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
 <div class="on-white"><section id="projects" data-cut></section></div>
 <div class="on-sky"><section id="numbers" data-cut></section></div>
 <div class="on-white"><section id="partners" data-cut></section></div>
-<div class="on-sky"><section id="contact" data-cut><h2>Tell us what you need to build</h2><a class="btn" href="https://www.kgnt.kz/en/">kgnt.kz</a>
+<div class="on-sky"><section id="careers" data-cut><div class="ph"><img data-src="photo/team.jpg" alt="KGNT engineers around a table, discussing a drawing"></div>
+<div><p class="lead">Careers at KGNT</p><h2>Join the <span>KGNT team</span></h2><p>Work on complex engineering problems side by side with KGNT specialists.</p><p>Design, surveys, project management and construction, on projects across Kazakhstan and beyond.</p><a class="btn" href="https://www.kgnt.kz/en/">Careers at KGNT</a></div></section></div>
+<div class="on-white"><section id="contact" data-cut><h2>Tell us what you need to build</h2><a class="btn" href="https://www.kgnt.kz/en/">kgnt.kz</a>
 <div class="off"><div><h3>Almaty</h3><p>Head office</p></div><div><h3>Astana</h3><p>Office</p></div><div><h3>Atyrau</h3><p>Office</p></div></div>
 <div class="mark" aria-hidden="true"><svg class="em" viewBox="46 57 744 744" fill="#fff"><use href="#emb"/></svg><svg class="wd" viewBox="927 62 1571 463" fill="#fff"><use href="#wrd"/></svg></div>
 <footer><span>Engineering Company Kazgiproneftetrans LLP</span><span>Concept for review. Figures and project facts are taken from kgnt.kz. The plant and some project pictures are computer illustrations, not photographs of the sites.</span></footer></section></div>
@@ -161,7 +175,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;pa
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, sm = (a, b, t) => { t = cl((t - a) / (b - a)); return t * t * (3 - 2 * t); };
-const REV = '20a0f0d358c7f19ce8c2ca413cdb78e353920569', CDN = REV && 'https://cdn.jsdelivr.net/gh/KGNTai/kgnt-website-concept@' + REV + '/';
+const REV = '', CDN = REV && 'https://cdn.jsdelivr.net/gh/KGNTai/kgnt-website-concept@' + REV + '/';
 if (CDN) addEventListener('error', e => { const m = e.target; if (m.tagName === 'IMG' && m.src.startsWith(CDN)) m.src = m.src.slice(CDN.length); }, true);
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = () => innerWidth < 821;
 const pad3 = i => String(i).padStart(3, '0');
@@ -218,6 +232,7 @@ function reel(path, n, order) {
     // tell the player where the reader is; it unpacks ahead in the direction of travel and lets go of the rest
     aim(i) { if (i !== at) { if (at >= 0) way = i > at ? 1 : -1; at = i; for (const [k, b] of bit) if (Math.abs(k - i) > 14) { b?.close(); bit.delete(k); } }
       for (const k of [i, i + way, i + 2 * way, i + 3 * way]) { const q = queue.indexOf(k); if (q > 0) queue.unshift(queue.splice(q, 1)[0]); } for (const d of [0, 1, 2, 3, 4, 5, 6, 7, 8, -1, -2]) { const k = i + d * way; if (k >= 0 && k < n) make(k); } },
+    get: i => bit.get(i),
     // the closest unpacked picture; null while none is ready
     pic(i, lo = 0, hi = n - 1) { for (let d = 0; d <= hi - lo; d++) for (const k of [i, i - d * way, i + d * way]) if (k >= lo && k <= hi && bit.get(k)) return [k, bit.get(k)]; const k = near(i, lo, hi); return k >= 0 ? [k, im[k]] : null; } };
   return ready;
@@ -242,61 +257,72 @@ function opening(set) {
 }
 
 const run = {}, sec = id => $('#' + id);
+// a pinned section is a list of steps: v[0] is the state it enters with, v[1] the first stop, and so on; one swipe moves one step
+const steps = (el, v) => {
+  const m = v.length - 2; el.style.height = `calc(${m} * var(--st) + 100vh)`; el.style.height = `calc(${m} * var(--st) + 100lvh)`;
+  for (let k = 0; k <= m; k++) { const i = document.createElement('i'); i.className = 'snap'; i.style.top = `calc(${k} * var(--st))`; el.append(i); }
+  return { el, v, m, top: () => el.getBoundingClientRect().top + scrollY, len: () => m ? (el.offsetHeight - $('.pin', el).offsetHeight) / m : 0 };
+};
+const goTo = (g, k) => scrollTo({ top: Math.round(g.top() + (k > g.m ? g.el.offsetHeight : k * g.len())), behavior: 'smooth' });
 const prog = el => { const r = el.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight)); };
+
+// photographs open with a slanted wipe
+function wipe(q) {
+    if (still) return () => {}; const ph = $$(q);
+    return () => ph.forEach(d => { const r = d.getBoundingClientRect(), k = sm(0, 1, (innerHeight * 1.02 - r.top) / (innerHeight * .62)), g = (1 - k) * 100; d.style.clipPath = k >= 1 ? '' : `polygon(0 0,${100 - g}% 0,${Math.min(100, 118 - g * 1.18)}% 100%,0 100%)`; d.firstChild.style.transform = `scale(${1.18 - k * .18})`; });
+}
 
 const MOUNT = {
   hero() {
-    const el = sec('hero'), c = $('canvas', el), caps = $$('.cap', el), li = $$('li', el), at = [0, .13, .32, .6, 1];
-    el.style.height = still ? '100svh' : '480vh'; if (still) $('ol', el).remove();
-    const sets = {}, set = () => { const k = matchMedia('(max-aspect-ratio:20/21)').matches ? 'tall' : 'wide', n = k === 'tall' ? 48 : 96; return sets[k] ||= reel('frames/' + k, n, still ? [n - 1] : coarse(n)); };
+    const el = sec('hero'), c = $('canvas', el), caps = $$('.cap', el), li = $$('li', el), at = [0, .13, .335, .53, 1];
+    if (still) { el.style.height = '100svh'; $('.pin', el).style.height = '100%'; $('ol', el).remove(); }
+    const sets = {}, set = () => { const k = matchMedia('(max-aspect-ratio:20/21)').matches ? 'tall' : 'wide', n = k === 'tall' ? 95 : 96; return sets[k] ||= reel('frames/' + k, n, still ? [n - 1] : coarse(n)); };
     opening(set);
-    return p => {
+    if (!still) run.hero = { g: steps(el, [0, 0, .09, .287, .474, 1]) };
+    return (p, t, u) => {
       if (still) p = 0;
       caps.forEach((e, i) => { const a = i ? sm(at[i] + .02, at[i] + .07, p) : 1, z = i < 3 ? sm(at[i + 1] - .04, at[i + 1] + .01, p) : 0, v = a * (1 - z); e.style.opacity = v; e.style.visibility = v < .01 ? 'hidden' : ''; e.style.transform = `translateY(${(1 - a) * 46 - z * 46}px)`; });
-      li.forEach((e, i) => e.style.setProperty('--k', cl((p - at[i]) / (at[i + 1] - at[i]))));
+      li.forEach((e, i) => e.style.setProperty('--k', cl(u - i)));
       const r = set(); r.start(); const [x, W, H] = fit(c), want = still ? r.n - 1 : Math.round(cl(p / .96) * (r.n - 1)); r.aim(want); const got = r.pic(want), key = got && r.n + '/' + got[0];
       if (got && c.now !== key) { c.now = key; paint(x, W, H, got[1]); }
     };
   },
   text() {
     const el = sec('text'), P = $('p', el); if (still) { P.textContent = SAY; P.style.padding = '110px 0'; $('.pin', el).style.cssText = 'height:auto;position:static'; return () => {}; }
-    el.style.height = '240vh'; P.setAttribute('role', 'text'); P.setAttribute('aria-label', SAY);
+    run.text = { g: steps(el, [0, 1]), pace: .62 }; P.setAttribute('role', 'text'); P.setAttribute('aria-label', SAY);
     P.innerHTML = SAY.split(' ').map(w => `<span class="w" aria-hidden="true"><i>${w}</i></span>`).join(' ');
     const u = $$('i', P), n = u.length;
-    return p => { const f = cl(p * 1.12) * (n + 2); u.forEach((e, i) => { const k = 1 - Math.pow(1 - cl((f - i) / 3), 3); e.style.visibility = k ? '' : 'hidden'; e.style.transform = `translateY(${(1 - k) * 110}%) rotate(${(1 - k) * 5}deg)`; }); };
+    return p => { const f = p * (n + 2); u.forEach((e, i) => { const k = 1 - Math.pow(1 - cl((f - i) / 3), 3); e.style.visibility = k ? '' : 'hidden'; e.style.transform = `translateY(${(1 - k) * 110}%) rotate(${(1 - k) * 5}deg)`; }); };
   },
   services() {
-    const el = sec('services'), n = WORK.length, F = 7;
-    if (still) { el.innerHTML = `<div class="still">${WORK.map((w, i) => `<article><img src="${CDN}frames/work/${pad3(i * F + 3)}.webp" alt="" loading="lazy"><h3 style="margin-top:18px">${w[0]}</h3><p>${w[1]}</p></article>`).join('')}</div>`; return () => {}; }
-    el.style.height = n * 80 + 60 + 'vh';
+    const el = sec('services'), n = WORK.length, F = 13;
+    if (still) { el.innerHTML = `<div class="still">${WORK.map((w, i) => `<article><img src="${CDN}frames/work/${pad3(i * F + 6)}.webp" alt="" loading="lazy"><h3 style="margin-top:18px">${w[0]}</h3><p>${w[1]}</p></article>`).join('')}</div>`; return () => {}; }
     el.innerHTML = `<div class="pin"><div class="duo"><div class="art"><canvas role="img" aria-label="Model of the plant with the current discipline highlighted"></canvas></div><div class="side">${WORK.map(w => `<div class="step"><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('')}<div class="ticks">${WORK.map(w => `<button aria-label="${w[0]}"><i></i></button>`).join('')}</div></div></div></div>`;
     const st = $$('.step', el), tk = $$('.ticks button', el), c = $('canvas', el);
-    const order = [3, 0, 6, 1, 5, 2, 4].flatMap(k => WORK.map((_, i) => i * F + k)), r = reel('frames/work', n * F, order);
-    tk.forEach((b, i) => b.onclick = () => scrollTo({ top: el.getBoundingClientRect().top + scrollY + (i + .5) / n * (el.offsetHeight - innerHeight), behavior: 'smooth' }));
+    const order = [6, 0, 12, 3, 9, 1, 2, 4, 5, 7, 8, 10, 11].flatMap(k => WORK.map((_, i) => i * F + k)), r = reel('frames/work', n * F, order);
+    const g = steps(el, [0, ...WORK.map((_, i) => i + .8)]); run.services = { g }; tk.forEach((b, i) => b.onclick = () => goTo(g, i));
     new IntersectionObserver(es => es.some(e => e.isIntersecting) && r.start(), { rootMargin: '300% 0px' }).observe(el);
     // nearest ready frame of the same discipline
-    const pic = (i, f) => r.pic(i * F + Math.round(cl(f) * (F - 1)), i * F, i * F + F - 1);
+    const pic = (i, q) => r.pic(i * F + Math.round(q), i * F, i * F + F - 1);
     return p => {
-      r.start(); const s = cl(p * n, 0, n - .001), i = Math.floor(s), f = s - i, j = i + 1, e = j < n ? sm(.84, 1, f) : 0, ph = phone();
+      r.start(); const s = cl(p, 0, n - .001), i = Math.floor(s), f = s - i, j = i + 1, e = j < n ? sm(.84, 1, f) : 0, ph = phone();
       st.forEach((d, k) => { const q = s - k - .5, v = 1 - sm(.36, .5, Math.abs(k === 0 && q < 0 || k === n - 1 && q > 0 ? 0 : q)); d.style.opacity = v; d.style.visibility = v < .01 ? 'hidden' : ''; d.style.transform = `translateY(${ph ? -q * 40 : -50}${ph ? 'px' : '%'}) translateY(${ph ? 0 : -q * 120}px)`; });
       tk.forEach((b, k) => b.classList.toggle('on', k === i));
-      r.aim(i * F + Math.round(cl(f) * (F - 1))); const [x, W, H] = fit(c), a = pic(i, f), b = e > 0 && pic(j, 0), key = (a ? a[0] : 'none') + (b ? '>' + b[0] + e.toFixed(3) : ''); if (c.now === key) return; c.now = key; if (!a) { x.clearRect(0, 0, W, H); return; }
-      const fx = ph ? .62 : .42; paint(x, W, H, a[1], fx); if (b) { x.globalAlpha = e; paint(x, W, H, b[1], fx); x.globalAlpha = 1; }
+      const q = cl(f / .8) * (F - 1), q0 = Math.floor(q), qf = q - q0; r.aim(i * F + Math.round(q)); const [x, W, H] = fit(c), a0 = r.get(i * F + q0), a1 = qf > .02 && r.get(i * F + q0 + 1), a = a0 && a1 ? [i * F + q0, a0] : pic(i, q), b = e > 0 && pic(j, 0), key = (a ? a[0] : 'none') + (a0 && a1 ? '+' + qf.toFixed(2) : '') + (b ? '>' + b[0] + e.toFixed(3) : ''); if (c.now === key) return; c.now = key; if (!a) { x.clearRect(0, 0, W, H); return; }
+      const fx = ph ? .62 : .42; paint(x, W, H, a[1], fx); if (a0 && a1) { x.globalAlpha = qf; paint(x, W, H, a1, fx); x.globalAlpha = 1; } if (b) { x.globalAlpha = e; paint(x, W, H, b[1], fx); x.globalAlpha = 1; }
     };
   },
-  offer() {
-    if (still) return () => {}; const ph = $$('#offer .ph');
-    return () => ph.forEach(d => { const r = d.getBoundingClientRect(), k = sm(0, 1, (innerHeight * 1.02 - r.top) / (innerHeight * .62)), g = (1 - k) * 100; d.style.clipPath = k >= 1 ? '' : `polygon(0 0,${100 - g}% 0,${Math.min(100, 118 - g * 1.18)}% 100%,0 100%)`; d.firstChild.style.transform = `scale(${1.18 - k * .18})`; });
-  },
+  offer: () => wipe('#offer .ph'),
+  careers: () => wipe('#careers .ph'),
   projects() {
     const el = sec('projects'), n = JOBS.length;
     el.innerHTML = `<div class="pin"><div class="top"><h2>Projects at home and abroad</h2></div><div class="view"><div class="rows">${JOBS.map(j => `<article class="row"><div class="hd"><h3>${j[0]}</h3><span>${j[1]}</span></div><div class="more"><p><b>${j[2]}</b>${j[3]}</p>${j[4] ? `<div class="pic"><img data-src="photo/${j[4]}.jpg" alt=""></div>` : ''}</div></article>`).join('')}</div></div></div>`;
     const view = $('.view', el), rows = $('.rows', el), rw = $$('.row', el); let size = '', base = 0, extra = 0;
     const measure = () => { const H = view.clientHeight, k = innerWidth + 'x' + H; if (k === size) return; size = k; base = phone() ? 70 : cl(innerHeight * .105, 70, 104); extra = still ? 340 : cl(H * .56, 220, 460); el.style.setProperty('--base', base + 'px'); el.style.setProperty('--extra', extra + 'px'); };
     if (still) { el.classList.add('open'); measure(); rw.forEach(r => r.classList.add('lit')); return () => {}; }
-    el.style.height = n * 62 + 60 + 'vh';
+    const g = steps(el, [0, ...JOBS.map((_, i) => i)]); run.projects = { g }; rw.forEach((r, i) => $('.hd', r).onclick = () => goTo(g, i));
     return p => {
-      measure(); const s = p * (n - 1), i = Math.min(n - 2, Math.floor(s)), at = i + sm(.22, .78, s - i); let y = 0, mid = 0;
+      measure(); const at = p; let y = 0, mid = 0;
       rw.forEach((r, k) => { const w = Math.max(0, 1 - Math.abs(at - k)), h = base + extra * w; r.style.height = h + 'px'; r.style.setProperty('--w', w.toFixed(4)); r.classList.toggle('lit', w > .5); mid += w * (y + h / 2); y += h; });
       const H = view.clientHeight; rows.style.transform = `translateY(${-cl(mid - H / 2, 0, Math.max(0, y - H))}px)`;
     };
@@ -304,10 +330,17 @@ const MOUNT = {
   numbers() {
     const el = sec('numbers'), strip = `<i>${Array.from({ length: 20 }, (_, i) => `<span>${i % 10}</span>`).join('')}</i>`;
     const roll = a => `<b role="img" aria-label="${a}">${[...a].map(c => /\d/.test(c) ? `<span class="d" data-n="${c}" aria-hidden="true">${strip}</span>` : `<span aria-hidden="true">${c}</span>`).join('')}</b>`;
-    const N = [['1,800+', 'projects designed and commissioned in oil, gas and energy'], ['500+', 'employees in Almaty, Astana and Atyrau'], ['1974', 'the year KGNT was founded in Kazakhstan']];
-    el.innerHTML = `<h2>KGNT in numbers</h2><div class="odo"><div class="huge">${roll('14,000,000+')}<p>man-hours worked without accidents, under the Safety 360 programme and its rule that every incident can be prevented</p></div><div class="rest">${N.map(([a, b]) => `<div>${roll(a)}<p>${b}</p></div>`).join('')}</div></div>`;
-    const gr = $$('b', el).map(b => [b, $$('[data-n]', b)]);
-    return () => gr.forEach(([b, ds]) => { const k = still ? 1 : cl((innerHeight * 1.02 - b.getBoundingClientRect().top) / (innerHeight * .42)); ds.forEach((d, i) => { const e = 1 - Math.pow(1 - cl(k * 1.35 - i * .35 / ds.length), 3); d.firstChild.style.transform = `translateY(${-(10 + +d.dataset.n) * e}em)`; }); });
+    const N = [['1,800+', 'projects designed and commissioned in oil, gas and energy'], [String(new Date().getFullYear() - 1974), 'years of engineering, since 1974'], ['14,000,000+', 'man-hours worked without accidents, under the Safety 360 programme'], ['500+', 'employees in Almaty, Astana and Atyrau']];
+    const cell = ([a, b]) => `<div>${roll(a)}<p>${b}</p></div>`;
+    el.innerHTML = `<h2>KGNT in numbers</h2><div class="odo"><div class="huge">${N.slice(0, 2).map(cell).join('')}</div><div class="rest">${N.slice(2).map(cell).join('')}</div></div>`;
+    // each figure starts when the page has come to rest with the figure in full view, then runs on its own clock
+    const go = b => $$('[data-n]', b).forEach((d, i) => { d.firstChild.style.transitionDelay = i * .09 + 's'; d.firstChild.style.transform = `translateY(${-(10 + +d.dataset.n)}em)`; });
+    if (still) { $$('b', el).forEach(go); return () => {}; }
+    let left = $$('b', el), y = scrollY, moved = 0;
+    return (p, t) => {
+      if (Math.abs(scrollY - y) > 1) moved = t; y = scrollY; const calm = t - moved > .15;
+      left = left.filter(b => { const q = b.getBoundingClientRect(), on = q.top < innerHeight * .5 || calm && q.bottom < innerHeight - 4; if (on) go(b); return !on; });
+    };
   },
   partners() {
     const el = sec('partners'), img = (m, hide) => `<img src="${CDN}partners/${m[0]}" alt="${hide ? '' : m[1]}" style="--f:${Math.min(2.25, Math.sqrt(m[2]) * (m[2] < 1.4 ? 1.14 : 1)).toFixed(3)}" width="${Math.round(m[2] * 200)}" height="200" draggable="false">`;
@@ -322,26 +355,87 @@ const MOUNT = {
     };
   }
 };
-for (const id in MOUNT) run[id] = { f: MOUNT[id](), p: null, el: sec(id) };
+for (const id in MOUNT) { const f = MOUNT[id](); run[id] = { ...run[id], f, p: null, el: sec(id), vel: 0 }; }
+if (!still) {
+  // sections taller than a phone screen also stop at their end, so a hard swipe cannot jump over their last lines
+  for (const id of ['offer', 'numbers', 'careers']) { const i = document.createElement('i'); i.className = 'last'; sec(id).append(i); }
+  document.documentElement.classList.add('steps');
+}
 
 // photographs load a few screens ahead of the reader
 const look = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $$('img[data-src]', e.target).forEach(m => { m.src = CDN + m.dataset.src; m.removeAttribute('data-src'); }); look.unobserve(e.target); } }), { rootMargin: '250% 0px' });
-look.observe(sec('offer')); look.observe(sec('projects'));
+for (const id of ['offer', 'projects', 'careers']) look.observe(sec(id));
 
 // sections enter with an angled cut
 const cuts = still ? [] : $$('[data-cut]');
 function edge() {
   for (const e of cuts) { const k = cl((innerHeight - e.getBoundingClientRect().top) / (innerHeight * .92)), g = 1 - sm(.05, 1, k); e.style.clipPath = k >= 1 || k <= 0 ? '' : `polygon(0 ${g * 46}vh,34% ${g * 46}vh,48% ${g * 6}vh,100% ${g * 6}vh,100% 100%,0 100%)`; }
 }
-let lastY = scrollY; const t0 = performance.now(), em = $('.mark .em');
+// the picture follows the page like a damped spring with a speed limit, so a hard swipe still plays the whole step and a slow drag plays it slowly
+function follow(r, dt) {
+  const { g } = r, b = g.el.getBoundingClientRect(), len = g.len(), aim = b.top > innerHeight * .3 ? 0 : 1 + (len ? cl(-b.top / len, 0, g.m) : 0);
+  if (r.p === null) { r.p = b.top > 0 ? 0 : aim; r.vel = 0; }
+  const d = aim - r.p, cap = (r.pace || 1.15) * Math.max(1, Math.abs(d) * .9), w = 7.5;
+  for (let k = 0; k < 4; k++) { const h = dt / 4; r.vel = cl(r.vel + ((aim - r.p) * w * w - 2 * w * r.vel) * h, -cap, cap); r.p += r.vel * h; }
+  if (Math.abs(aim - r.p) < .0008 && Math.abs(r.vel) < .01) { r.p = aim; r.vel = 0; }
+  const k = Math.min(g.v.length - 2, Math.max(0, Math.floor(r.p))); return mix(g.v[k], g.v[k + 1], cl(r.p - k));
+}
+
+// touch: the browser's own snapping handles swipes; a slow drag that lets go early is helped on to the next step instead of springing back
+if (!still && matchMedia('(pointer:coarse)').matches) {
+  let y0 = 0, trail = [];
+  addEventListener('touchstart', e => { if (e.touches.length === 1) { y0 = scrollY; trail = [[performance.now(), e.touches[0].clientY]]; } }, { passive: true });
+  addEventListener('touchmove', e => { trail.push([performance.now(), e.touches[0].clientY]); if (trail.length > 6) trail.shift(); }, { passive: true });
+  addEventListener('touchend', () => {
+    if (trail.length < 2) return; const [a, b] = [trail[0], trail.at(-1)], speed = Math.abs(b[1] - a[1]) / Math.max(1, b[0] - a[0]), dy = scrollY - y0;
+    for (const id of ['hero', 'services', 'projects']) { const { g } = run[id], l = g.len(), s = (y0 - g.top()) / l, k = Math.round(s), to = k + Math.sign(dy); if (Math.abs(s - k) < .06 && to >= 0 && to <= g.m + 1 && Math.abs(dy) > l * .1 && Math.abs(dy) < l * .55 && speed < 1.1) goTo(g, to); }
+  }, { passive: true });
+}
+
+// wheel and keys on a computer: one gesture is one step inside the pinned sections, ordinary smooth scrolling elsewhere
+if (!still && !matchMedia('(pointer:coarse)').matches) {
+  const gs = ['hero', 'text', 'services', 'projects'].map(id => run[id].g); let to = null, from = 0, start = 0, dur = 0, free = false, last = 0, held = false, size = 0;
+  const marks = () => gs.map(g => { const a = g.top(), l = g.len(), o = Array.from({ length: g.m + 1 }, (_, k) => Math.round(a + k * l)); o.push(Math.round(a + g.el.offsetHeight)); return o; });
+  // the next stop in this direction when the page stands inside a pinned section, otherwise null
+  const next = (y, d) => { for (const o of marks()) { if (d > 0 && y >= o[0] - 2 && y < o.at(-1) - 2) return o.find(v => v > y + 2); if (d < 0 && y > o[0] + 2 && y <= o.at(-1) + 2) return o.findLast(v => v < y - 2); } return null; };
+  const move = now => {
+    if (to === null) return; const y = scrollY;
+    if (free) { const n = y + (to - y) * .16; if (Math.abs(to - y) < 1.5) { scrollTo(0, to); to = null; return; } scrollTo(0, Math.abs(n - y) < 1 ? y + Math.sign(to - y) : n); }
+    else { const k = cl((now - start) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2; scrollTo(0, mix(from, to, e)); if (k === 1) { to = null; return; } }
+    requestAnimationFrame(move);
+  };
+  const step = (y, ms) => { const idle = to === null; from = scrollY; to = y; free = false; start = performance.now(); dur = ms; if (idle) requestAnimationFrame(move); };
+  addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.documentElement.style.overflow === 'hidden') return; e.preventDefault();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? innerHeight : 1), d = Math.sign(dy), now = performance.now(), gap = now - last, big = Math.abs(dy); if (!d) return;
+    // after a step the rest of the same gesture is ignored; a pause, a fresh push or a steadily turning wheel counts as a new one
+    if (held && gap < 200 && !(now - start > dur + 800 && big >= 100) && !(now - start > dur && big > size * 1.6 + 8)) { last = now; size = big; return; }
+    last = now; size = big; if (to !== null && !free) return; held = false;
+    const y = Math.round(to !== null ? to : scrollY), n = next(y, d);
+    if (n != null) { if (Math.abs(scrollY - y) > 40) return; held = true; start = now; step(n, big < 30 ? 1500 : 1000); return; }
+    // free scrolling halts at the edge of a pinned section
+    let t = cl(y + dy, 0, document.documentElement.scrollHeight - innerHeight);
+    for (const o of marks()) { const w = d > 0 ? o[0] : o.at(-1); if (d > 0 ? y < w && t >= w : y > w && t <= w) { t = w; held = true; start = now; dur = 350; } }
+    const idle = to === null; to = t; free = true; if (idle) requestAnimationFrame(move);
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key]; if (!d || e.ctrlKey || e.metaKey || e.altKey || e.key === ' ' && e.target.closest('a,button')) return;
+    const n = next(Math.round(to !== null ? to : scrollY), d); if (n == null) return; e.preventDefault(); if (to === null) step(n, 1000);
+  });
+  // a dragged scrollbar can let go between two steps
+  addEventListener('scrollend', () => { if (to !== null) return; const y = scrollY; for (const o of marks()) if (y > o[0] + 3 && y < o.at(-1) - 3) { const n = o.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a); if (Math.abs(n - y) > 3) step(n, 500); } });
+}
+
+let was = 0, lastY = scrollY, rise = 0; const t0 = performance.now(), em = $('.mark .em');
 function frame(now) {
-  const t = Math.max(0, now - t0) / 1000;
+  const t = Math.max(0, now - t0) / 1000, dt = Math.min(.05, Math.max(0, t - was)); was = t;
   for (const id in run) {
     const r = run[id], b = r.el.getBoundingClientRect(); if (b.top > innerHeight * 1.1 || b.bottom < -innerHeight * .1) { r.p = null; continue; }
+    if (r.g) { r.f(follow(r, dt), t, r.p - 1); continue; }
     const g = prog(r.el); r.p = r.p === null || still ? g : Math.abs(g - r.p) < .0001 ? g : r.p + (g - r.p) * .14; r.f(r.p, t);
   }
   edge(); if (!still) em.style.transform = `rotate(${scrollY * .06}deg)`;
-  const dy = scrollY - lastY; if (Math.abs(dy) > 6) { $('#nav').classList.toggle('up', dy > 0 && scrollY > 300); lastY = scrollY; }
+  const dy = scrollY - lastY; lastY = scrollY; rise = dy > 0 ? 0 : rise - dy; if (scrollY < 300 || rise > 70) $('#nav').classList.remove('up'); else if (dy > 3) $('#nav').classList.add('up');
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
